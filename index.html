@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Missas da diocese</title>
+<meta name="description" content="Horários de missa das paróquias da Diocese de Governador Valadares.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#061a28);--ink:light-dark(#0a2739,#eaf3f8);--mut:light-dark(#4c6676,#a5bccb);--line:light-dark(#d3dee5,#1f3d51);--soft:light-dark(#eef4f7,#0d2a3d);--blue:light-dark(#00456b,#8fd0f5);--red:light-dark(#b8261c,#ff9a8f);--yel:#ffe02e;--deep:#003a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800}h2{font-size:26px;line-height:1.15}
+a{color:var(--blue)}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+:focus-visible{outline:3px solid #1687c4;outline-offset:2px}
+.btn{min-height:46px;padding:9px 18px;border-radius:8px;border:1.5px solid var(--blue);background:none;color:var(--blue);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.p{background:var(--deep);border-color:var(--deep);color:#fff}
+.lk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{background:var(--deep);color:#fff}nav .in{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:12px 12px;font-weight:500;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--yel);font-weight:700}
+nav a:first-child{margin-left:-12px}
+</style>
+<nav aria-label="Páginas"><div class="in"><a href="#missas">Missas</a><a href="#paroquias">Paróquias</a><a href="#informar">Informar horário</a></div></nav>
+
+<main id="v-missas">
+<style>
+.hero{background:var(--yel);color:#00283f;position:relative;overflow:hidden}
+.hero .in{position:relative;padding-block:26px 118px;display:grid;gap:18px}
+.hero svg{position:absolute;inset:auto 0 0;width:100%;height:120px;display:block}
+#next{display:flex;gap:16px;align-items:center}
+#next b{font-size:clamp(46px,11vw,76px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+#next span{font-size:16px;line-height:1.35}#next strong{display:block;font-size:19px}
+@media(min-width:760px){.hero .in{grid-template-columns:1fr 1.1fr;align-items:end}}
+#days{display:flex;gap:6px;overflow-x:auto;padding:16px 2px 10px}
+#days button{flex:none;width:62px;min-height:70px;border:1.5px solid var(--line);border-radius:10px;background:none;line-height:1.15;position:relative;font-size:14px}
+#days b{display:block;font-size:23px}
+#days button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#days i{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:9px;background:#e2382c}
+.filt{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.filt input[type=search]{grid-column:1/-1}
+@media(min-width:760px){.filt{grid-template-columns:2fr 1.4fr 1fr 1fr}.filt input[type=search]{grid-column:auto}}
+.dayh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:22px}
+.hr{display:grid;grid-template-columns:76px minmax(0,1fr);border-top:2px solid var(--ink);padding:12px 0 6px}
+.hr>b{font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums}
+.hr.past{opacity:.62}
+.ms{padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line)}.ms:last-child{border:0;margin:0}
+.ms h3{font-size:17px;line-height:1.3}.ms p{line-height:1.4}
+.off h3,.off .c{text-decoration:line-through}.tag{font-weight:700}.tag.x{color:var(--red)}
+.empty{padding:28px 0;border-top:2px solid var(--ink)}
+@media(min-width:760px){.hr{grid-template-columns:120px minmax(0,1fr)}.hr>b{font-size:30px}.hr>div{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}}
+</style>
+<header class="hero"><svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 84C140 62 230 74 340 56 470 30 560 66 700 58 850 44 1010 72 1200 50V120H0Z" fill="#f2bf12"/>
+<path d="M430 120C500 96 540 70 585 40 602 26 612 12 628 8 646 10 655 28 676 44 712 72 760 98 840 120Z" fill="#00557f"/>
+<path d="M628 8C646 10 655 28 676 44 712 72 760 98 840 120H690C668 86 648 52 628 8Z" fill="#003a5b"/>
+<path d="M0 98C200 86 380 108 600 100 820 92 1000 108 1200 96V120H0Z" fill="#1687c4"/>
+<path d="M0 108C240 98 420 116 640 110 860 104 1010 116 1200 108V120H0Z" fill="#7cc7ec"/>
+<g transform="translate(470 34)"><path d="M0 70V34H26V70Z" fill="#fff"/><path d="M26 70V34H34V70Z" fill="#cfe0e9"/><path d="M-4 34 17 8 38 34Z" fill="#00283f"/><path d="M17-8V9M11-3H23" stroke="#00283f" stroke-width="3"/><path d="M8 70V56a6 6 0 0 1 12 0V70Z" fill="#00283f"/><path d="M34 70V48H74V70Z" fill="#eef4f7"/><path d="M30 48H78L70 38H34Z" fill="#00283f"/></g>
+</svg>
+<div class="in"><div><h1>Missas da diocese</h1><p>Paróquias da Diocese de Governador Valadares</p></div><div id="next" aria-live="polite"></div></div></header>
+<div class="in" style="padding-bottom:56px">
+<div id="days" role="group" aria-label="Escolha o dia"></div>
+<div class="filt">
+<input id="q" type="search" placeholder="Paróquia, comunidade ou bairro" aria-label="Buscar">
+<select id="fc" aria-label="Cidade"></select>
+<select id="fp" aria-label="Período"><option value="">Dia todo</option><option value="m">Manhã</option><option value="t">Tarde</option><option value="n">Noite</option></select>
+<input id="fd" type="date" aria-label="Outra data">
+</div>
+<div class="dayh"><h2 id="dt"></h2><span class="row"><button class="lk" id="cp">Copiar lista</button><button class="lk" id="pa"></button></span></div>
+<p id="cnt" class="mut" style="margin:2px 0 14px"></p>
+<div id="list"></div>
+<p class="mut sm" style="margin-top:18px;max-width:70ch">Em solenidades, feriados e festas de padroeiro os horários costumam mudar. Os marcados “site da diocese” vêm da <a href="https://diocesevaladares.com.br/horarios-de-missa/">página oficial de horários</a>, consultada em 26/12/2026; os marcados “Instagram” foram lidos ou informados a partir de um post da paróquia. Na dúvida, confirme no link. <span id="atu"></span></p>
+</div>
+</main>
+
+<main id="v-paroquias" hidden>
+<style>
+.top{padding-block:28px 20px}.st{margin-top:30px}.st>h2{border-bottom:2px solid var(--ink);padding-bottom:8px}
+details{border-bottom:1px solid var(--line)}summary{padding:13px 0;cursor:pointer;line-height:1.35}summary b{font-size:17px}summary>span{display:block;padding-left:17px}
+.pd{padding:0 0 16px 17px}.pd ul{margin:0;padding:0;list-style:none}.pd li{padding:3px 0}
+.bar{height:14px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:#1687c4}
+</style>
+<div class="in" style="padding-bottom:56px"><div class="top"><h1>Paróquias</h1><p id="pc" style="margin-top:10px"></p><div class="bar"><i id="pb"></i></div><input id="pq" type="search" placeholder="Buscar paróquia ou cidade" aria-label="Buscar paróquia"></div><div id="pl"></div></div>
+</main>
+
+<main id="v-informar" hidden>
+<style>
+.fh{background:var(--deep);color:#fff;padding-block:28px}.fh p{max-width:62ch;margin-top:8px}
+.fg{display:grid;gap:36px;padding-block:28px 60px}@media(min-width:900px){.fg{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+form{display:grid;gap:20px;align-content:start}label,legend{font-weight:700;display:block;margin-bottom:6px;padding:0}
+fieldset{border:0;margin:0;padding:0}.two{display:grid;gap:16px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.tp{display:grid;gap:8px}@media(min-width:560px){.tp{grid-template-columns:1fr 1fr}}
+.tp label{display:flex;gap:10px;align-items:center;min-height:48px;margin:0;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;font-weight:500}
+.tp label:has(:checked){border-color:#1687c4;background:var(--soft);font-weight:700}
+input[type=radio]{width:20px;min-height:20px;height:20px;accent-color:#1687c4;flex:none;padding:0}
+.ln{background:var(--soft);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;gap:10px}
+.wd{display:flex;gap:4px}.wd button{flex:1;min-height:44px;padding:0;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);font-size:14px}
+.wd button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.hint{font-size:14px;color:var(--mut);margin-top:5px}.err{color:var(--red);font-weight:700}
+.box{background:var(--soft);border-radius:10px;padding:16px}.box pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 inherit;font-family:inherit;margin:0 0 12px;max-height:260px;overflow:auto}
+.nv{border-top:1px solid var(--line);padding:12px 0}
+</style>
+<div class="fh"><div class="in"><h1>Informar horário</h1><p>Preencha com o que a paróquia publicou no Instagram. A equipe confere e registra na agenda com o link do post.</p></div></div>
+<div class="in fg">
+<form id="f" novalidate>
+<p id="mode" class="box" hidden></p>
+<div><label for="leg">Legenda do post (opcional)</label><textarea id="leg" rows="3" placeholder="Cole aqui a legenda ou uma mensagem recebida da paróquia"></textarea><button type="button" class="lk" id="ler">Preencher a partir do texto</button><span id="lr" class="hint" role="status"></span></div>
+<div><label for="par">Paróquia</label><select id="par"></select></div>
+<fieldset><legend>O que foi publicado</legend><div class="tp" id="tp">
+<label><input type="radio" name="t" id="t-extra" value="extra" checked>Missa em uma data</label>
+<label><input type="radio" name="t" id="t-muda" value="muda">Mudança só nesse dia</label>
+<label><input type="radio" name="t" id="t-cancela" value="cancela">Não haverá missa</label>
+<label><input type="radio" name="t" id="t-fixo" value="fixo">Novos horários fixos</label></div><p class="hint" id="th"></p></fieldset>
+<div id="dia" style="display:grid;gap:20px">
+<div class="two"><div><label for="com">Local</label><select id="com"></select></div><div id="oc" hidden><label for="como">Nome da comunidade</label><input id="como" maxlength="80"></div></div>
+<div class="two"><div><label for="data">Data da missa</label><input id="data" type="date"></div><div><label for="horas" id="hl">Horários</label><input id="horas" placeholder="7h, 9h30, 19h30" autocomplete="off"></div></div>
+</div>
+<div id="fix" hidden><label>Horários da semana e do mês</label><p class="hint" style="margin:0 0 10px">A lista abaixo substitui todos os horários fixos da paróquia. Corrija o que mudou e mantenha o resto.</p><div id="lns"></div><button type="button" class="btn" id="addl">Adicionar horário</button><div style="margin-top:18px"><label for="desde">Vale a partir de</label><input id="desde" type="date"></div></div>
+<div><label for="nota">Observação (opcional)</label><input id="nota" maxlength="160" placeholder="Missa das crianças, festa do padroeiro, na praça…"></div>
+<div class="two"><div><label for="link">Link do post no Instagram</label><input id="link" type="url" inputmode="url" placeholder="https://www.instagram.com/p/…"></div><div><label for="post">Data do post</label><input id="post" type="date"></div></div>
+<div><label for="quem">Quem informa (opcional)</label><input id="quem" maxlength="60" placeholder="Pascom, secretaria paroquial…"><p class="hint">Aparece ao lado do informe para quem abre a página.</p></div>
+<p id="er" class="err" role="alert" hidden></p>
+<div class="row"><button class="btn p" id="sv">Salvar na agenda</button><button type="button" class="lk" id="lim">Limpar</button></div>
+<div id="out" class="box" hidden></div>
+</form>
+<section><h2>Últimos informes</h2><div id="nov" style="margin-top:12px"></div></section>
+</div>
+</main>
+<style>#to{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:#00283f;color:#fff;border:1px solid #1687c4;border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}#to button{color:var(--yel)}</style>
+<div id="to" role="status" hidden></div>
+
+<script>
+{
+// nome | cidade | setor | página no site | observação | horários: local;frequência;dias;horas;nota  (s=semanal, m1,3=ordinais do mês, u=última, d21=dia do mês; 0=domingo)
+const RAW=`
+carmo-aimores|Nossa Senhora do Carmo|Aimorés|1|paroquia-nossa-senhora-do-carmo||;s;0;7:00 19:30#;s;0;8:30;Missa com as crianças
+sebastiao-aimores|São Sebastião|Aimorés|1|paroquia-sao-sebastiao-3||;s;0;8:00 19:30#;s;4;19:30
+jose-conselheiro-pena|São José|Conselheiro Pena|1|paroquia-sao-jose-2|O site da diocese indica missa aos domingos, sem o horário.|
+coracao-cuparaque|Sagrado Coração de Jesus|Cuparaque|1|paroquia-sagrado-coracao-de-jesus-5|O site diz “durante a semana: 19h30”; aqui aparece de segunda a sexta.|;s;0;8:00 19:30#;s;12345;19:30#;mu;4;15:00
+joao-galileia|São João Batista|Galileia|1|paroquia-sao-joao-batista||;s;5;19:30#;s;0;8:00 19:30
+helena-goiabeira|Santa Helena|Goiabeira|1|paroquia-santa-helena||;s;0;9:00 19:30
+joao-itueta|São João Batista|Itueta|1|paroquia-sao-joao-batista-2||;s;0;19:00
+fatima-resplendor|Santuário Nossa Senhora de Fátima|Resplendor|1|paroquia-nossa-senhora-de-fatima||;s;1;19:30#;s;0;9:00 19:30
+santana-resplendor|Sant’Ana|Resplendor|1|paroquia-santana-de-resplendor||;m1;5;18:00#;s;0;7:00 9:00 19:30
+rita-itueto|Santa Rita de Cássia|Santa Rita do Itueto|1|paroquia-de-santa-rita-de-cassia||;m1;5;19:30#;m2;0;7:00#;s;0;19:00#São Sebastião;m1,3;0;7:30#São José;m1;5;18:00#São José;s;0;9:00#Santo Antônio;m2;0;11:00#Santo Antônio;mu;3;19:00#São Judas Tadeu (Benicá);m3;0;16:00#São Pedro;m1;0;10:30#Nossa Senhora Aparecida (Alto Pião);m1,3;0;12:00#Santa Bárbara (Bananal);m4;0;11:00#Cristo Rei;m4;0;13:00#Imaculada Conceição (Aldeamento);m2;0;17:00#Imaculada Conceição (Aldeamento);m4;0;9:00
+geraldo-baixio|São Geraldo Magela|São Geraldo do Baixio|1|paroquia-sao-geraldo-magela||;m1;5;19:00#;mu;6;19:00#;s;0;9:00 19:00
+santana-coroaci|Sant’Ana|Coroaci|2|paroquia-santana||;s;3;19:00#;s;0;9:00 19:00#Capela Nossa Senhora das Graças;s;0;7:00
+sebastiao-gonzaga|São Sebastião|Gonzaga|2|paroquia-sao-sebastiao-4||;m1;5;19:00#;m3;4;19:00#;s;0;9:00 19:00
+luiza-marilac|Santa Luíza|Marilac|2|paroquia-santa-luiza||;m1;5;19:00#;s;0;8:00 19:30
+penha-nacip|Nossa Senhora da Penha|Nacip Raydan|2|paroquia-nossa-senhora-da-penha||;s;4;19:00#;m1;5;18:00#;s;0;9:00
+efigenia|Santa Efigênia|Santa Efigênia de Minas|2|paroquia-santa-efigenia||;m1;5;19:00#;d21;;19:00#;s;0;9:00 19:00
+geraldo-piedade|São Geraldo Magela|São Geraldo da Piedade|2|paroquia-sao-geraldo||;s;0;19:30#;m1;0;9:30#;m1;5;18:00;Sagrado Coração de Jesus
+jose-safira|São José|São José da Safira|2|paroquia-sao-jose||;s;12345;18:00 19:00#;s;6;16:00 19:00#;s;0;9:00 19:00
+antonio-sardoa|Santo Antônio|Sardoá|2|paroquia-santo-antonio-2||;s;4;19:00#;m1;5;9:00#;s;0;9:00 19:00
+goncalo-virgolandia|São Gonçalo|Virgolândia|2|paroquia-sao-goncalo||;s;0;9:00 19:00
+bom-jesus-alpercata|Senhor Bom Jesus|Alpercata|3|paroquia-senhor-bom-jesus||;s;3;19:00#;s;0;8:00 19:00
+saude-alvarenga|Nossa Senhora da Saúde|Alvarenga|3|paroquia-nossa-senhora-da-saude||;m1;5;19:00#;s;0;9:00 19:00
+sebastiao-capitao|São Sebastião|Capitão Andrade|3|paroquia-sao-sebastiao-2||;m1;5;17:00#;s;0;8:00 19:00
+barbara-caldas|Santa Bárbara|Engenheiro Caldas|3|paroquia-santa-barbara||;s;6;19:00#;s;0;9:00#Vila Rainha;s;0;7:30
+coracao-itanhomi|Sagrado Coração de Jesus|Itanhomi|3|paroquia-sagrado-coracao-de-jesus||;s;4;19:00#;s;0;7:00 9:00 19:00
+conceicao-sobralia|Nossa Senhora da Conceição|Sobrália|3|paroquia-nossa-senhora-da-conceicao-sobralia||;m1;4;19:00;Missa com a catequese#;m1,2,3;0;7:00 9:30#;m4;0;7:00 19:00#;mu;6;19:00;Missa com as famílias
+coracao-tumiritinga|Sagrado Coração de Jesus|Tumiritinga|3|paroquia-sagrado-coracao-de-jesus-4||;s;345;6:30#;s;0;7:00 9:00 19:00
+piedade-acucena|Nossa Senhora da Piedade|Açucena|4|paroquia-nossa-senhora-da-piedade||;m1;5;9:00#;s;0;9:00 19:00
+assuncao-gv|Nossa Senhora da Assunção (Turmalina)|Governador Valadares|4|paroquia-nossa-senhora-da-assuncao||;s;0;7:00 19:30
+imaculada-gv|Imaculada Conceição (Jardim Ipê)|Governador Valadares|4|paroquia-nossa-senhora-da-imaculada-conceicao||;m1;5;19:30#;m2,4;4;19:30#;s;0;7:30 19:30
+fatima-gv|Nossa Senhora de Fátima (Vila Isa)|Governador Valadares|4|paroquia-nossa-senhora-de-fatima-2||;m1;5;19:30#;s;0;7:00 18:00 20:00
+guadalupe-gv|Nossa Senhora de Guadalupe (JK 1)|Governador Valadares|4|paroquia-nossa-senhora-de-guadalupe||;s;4;19:30#;s;0;10:00 19:30#Santo Inácio;s;3;19:30#Santa Maria Goretti;s;5;19:30#Santa Cecília;s;6;19:30#Santa Mônica;s;0;7:00#São Sebastião;s;0;8:30
+familia-gv|Sagrada Família (Jardim Pérola)|Governador Valadares|4|paroquia-sagrada-familia||Capela;s;3;6:30#Capela;s;4;19:30#;s;0;7:00 9:00 19:30
+coracao-gv|Sagrado Coração de Jesus (Jardim do Trevo)|Governador Valadares|4|paroquia-sagrado-coracao-de-jesus-2||;s;4;19:30#;m1;5;19:30#;s;0;8:00 19:30
+rita-gv|Santuário Santa Rita de Cássia|Governador Valadares|4|paroquia-e-santuario-santa-rita-de-cassia||;s;4;7:00 16:00 19:30#;s;0;7:00 9:00 19:00#;m1;5;19:30#Nossa Senhora Aparecida;s;3;19:30#Nossa Senhora Aparecida;s;0;17:00#Santa Clara;s;3;19:30#Santa Clara;s;0;17:00#Santa Luzia;s;0;9:00#São Francisco;s;6;19:00
+joao23-gv|São João XXIII (Vila dos Montes)|Governador Valadares|4|paroquia-sao-joao-xxiii-vila-dos-montes-mg-setor-iv||Menino Jesus de Praga (Vila dos Montes);s;5;19:30#Menino Jesus de Praga (Vila dos Montes);s;0;7:30 19:00#Santo Expedito (Cidade Jardim);m1,3;0;9:00#São Sebastião (Conquista);m2,4;0;9:00#São Sebastião (Conquista);s;3;19:30#Santa Luzia (Córrego Esgotão, zona rural);m2;3;19:00
+raimundo-gv|São Raimundo Nonato|Governador Valadares|4|paroquia-sao-raimundo||;s;4;19:30#;m1;5;18:30#;m2;6;16:00#;s;0;7:00 19:30
+dulce-gv|Santa Dulce (Vila União-Penha)|Governador Valadares|4|paroquia-santa-dulce-vila-uniao-penha-gv|A página de horários da diocese ainda não traz esta paróquia.|
+antonio-naque|Santo Antônio|Naque|4|paroquia-santo-antonio||;s;3;19:00#;m1;5;19:00#;s;0;8:30 19:00
+sebastiao-periquito|São Sebastião|Periquito|4|paroquia-sao-sebastiao||;s;4;19:00#;s;0;7:00 19:00#;m4;0;9:00;Missa matutina
+divino-laranjeiras|Divino Espírito Santo|Divino das Laranjeiras|5|paroquia-divino-espirito-santo||;m4;4;19:00#;m1;5;19:00#;s;0;19:00#;m2;0;9:00
+redentor-gv|Cristo Redentor (Grã Duquesa)|Governador Valadares|5|paroquia-cristo-redentor|Também celebra na ADQF todas as terças-feiras e no 3º domingo do mês; o site não informa o horário.|;s;456;19:30#;s;0;9:00;Missa das crianças#;s;0;19:30#;m1;5;6:00;Missa dos homens#Santo Agostinho;s;0;8:00
+aparecida-gv|Nossa Senhora Aparecida (Ilha dos Araújos)|Governador Valadares|5|paroquia-nossa-senhora-aparecida||;s;3;19:30#;m1;5;19:30#;s;6;19:30#;s;0;7:00 9:00 19:30
+gracas-gv|Nossa Senhora das Graças|Governador Valadares|5|paroquia-nossa-senhora-das-gracas||;s;12345;19:00#;s;6;19:30#;s;0;7:00 10:00 19:30
+lourdes-gv|Nossa Senhora de Lourdes|Governador Valadares|5|paroquia-nossa-senhora-de-lourdes|Em novena, setena e Natal, as missas da semana são celebradas na matriz.|Capela do Espírito Santo (Rua Paraná, 164);s;12345;19:00#;s;6;19:00#;s;0;6:30 8:00 9:30 19:00
+helena-gv|Santa Helena|Governador Valadares|5|paroquia-santa-helena-2|Todo dia 18 há missa votiva de Santa Helena (o site não informa o horário). Na Quaresma, missa às sextas-feiras, às 6h.|;s;3;19:30#;m1;5;19:30#;mu;5;20:00;Missa com as famílias na rua#;s;6;19:30#;s;0;7:30 9:30 19:30
+rosa-gv|Santa Rosa de Lima|Governador Valadares|5|paroquia-santa-rosa-de-lima|Na última sexta-feira do mês há adoração com bênção do Santíssimo.|;s;2;19:30#;s;3;6:10#;m1;5;19:30#;s;6;19:30#;s;0;8:30 10:00;Missa com as crianças#;s;0;19:30#São José;s;6;18:00#Rosa Mística;s;0;7:00
+terezinha-gv|Santa Terezinha|Governador Valadares|5|paroquia-santa-terezinha||;s;2;19:30;Novena perpétua de Santa Teresinha#;m1;5;6:00;Missa com os homens#;m1;5;19:30;Sagrado Coração de Jesus#;s;0;7:00 9:00 19:30
+santana-gv|Sant’Ana (Altinópolis)|Governador Valadares|5|paroquia-santana-altinopolis-gv-setor-v||;m1;5;19:30#;s;3;19:30#;s;0;6:30 9:30 19:30
+catedral-gv|Catedral de Santo Antônio (Centro)|Governador Valadares|5|paroquia-catedral-de-santo-antonio||;s;123456;6:25#;s;6;19:30#;s;0;7:00 9:30 18:00 20:00
+xavier-gv|São Francisco Xavier (Conjunto SIR)|Governador Valadares|5|paroquia-sao-francisco-xavier||;m1;5;19:30#;s;4;19:30#;s;0;7:00 9:00 19:30
+operario-gv|São José Operário|Governador Valadares|5|paroquia-sao-jose-operario||;s;3;19:30#;s;0;7:00 9:00 19:00
+judas-gv|São Judas Tadeu|Governador Valadares|5|paroquia-sao-judas-tadeu||;m1;5;19:00;Hora Santa às 19h30#;d28;;19:30;Missa do padroeiro#;s;0;9:00 19:30
+luzia-lobato|Santa Luzia|Mathias Lobato|5|paroquia-santa-luzia-mathias-lobato||;m3;4;19:00#;m1;5;6:00#;s;0;7:30 19:00#Chonim de Baixo;s;0;9:00#Chonim de Cima;s;0;17:00
+cristovao-pontal|São Cristóvão (Santo Antônio do Pontal)|Governador Valadares|0|paroquia-sao-cristovao-distrito-de-santo-antonio-do-pontal-gv-setor|A página de horários da diocese ainda não traz esta paróquia.|`;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const DS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'],DC=['dom','seg','ter','qua','qui','sex','sáb'],MS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const p2=n=>String(n).padStart(2,'0'),okD=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')&&!isNaN(new Date(s+'T12:00')),dO=s=>new Date(s+'T12:00');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),add=(s,n)=>{const d=dO(s);d.setDate(d.getDate()+n);return iso(d)};
+const now=()=>{const o={};for(const x of new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()))o[x.type]=x.value;return{d:o.year+'-'+o.month+'-'+o.day,h:o.hour+':'+o.minute}};
+const hf=h=>{const[a,b]=h.split(':');return +a+'h'+(b==='00'?'':b)},br=s=>okD(s)?s.slice(8)+'/'+s.slice(5,7):'',lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+const hrs=t=>[...new Set([...String(t).matchAll(/(?<![\d\/])([01]?\d|2[0-3])\s*(?:h(?:oras?)?|:)\s*([0-5]\d)?(?!\d)/gi)].map(m=>p2(m[1])+':'+(m[2]||'00')))].sort();
+const okL=u=>/^https:\/\/(www\.)?instagram\.com\/.+/i.test(u||'');
+const ck=c=>fold(c)||'matriz';
+const norm=l=>({com:String(l?.com||'').slice(0,80),t:['s','m','d'].includes(l?.t)?l.t:'s',dias:(Array.isArray(l?.dias)?l.dias:[]).map(Number).filter(n=>n>=0&&n<7),ord:(Array.isArray(l?.ord)?l.ord:[]).map(Number).filter(n=>[1,2,3,4,5,-1].includes(n)),dm:+l?.dm||0,h:(Array.isArray(l?.h)?l.h:[]).filter(x=>/^\d\d:\d\d$/.test(x)),n:String(l?.n||'').slice(0,160)});
+const P=RAW.trim().split('\n').map(r=>{const[id,nome,cid,st,url,obs,h]=r.split('|');return{id,nome,cid,st:+st,url:'https://diocesevaladares.com.br/paroquia/'.replace('paroquia/','')+url+'/',obs,lin:(h||'').split('#').filter(Boolean).map(x=>{const[com,f,d,hh,n]=x.split(';');return norm({com,t:f[0],ord:f[0]==='m'?f.slice(1).split(',').map(o=>o==='u'?-1:+o):[],dm:f[0]==='d'?+f.slice(1):0,dias:[...d],h:hh.split(' ').map(z=>z.padStart(5,'0')),n})})}});
+const PI=Object.fromEntries(P.map(p=>[p.id,p]));
+let FX={},AV=[],db=null,canW=null,stat='load';
+let sel=now().d,showPast=false,edit=null,L=[];
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('missas.'+k);localStorage.setItem('missas.'+k,v)}catch{return null}};
+
+const hit=(l,s)=>{const d=dO(s),n=d.getDate(),w=d.getDay();if(l.t==='d')return n===l.dm;if(!l.dias.includes(w))return false;if(l.t==='s')return true;const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return l.ord.includes(Math.ceil(n/7))||(l.ord.includes(-1)&&n+7>dim)};
+const pick=(p,s)=>{const f=FX[p.id];if(f){if(s>=f.desde)return f;if(f.ant&&s>=f.ant.desde)return f.ant}return null};
+const occ=s=>{const out=[];for(const p of P){const f=pick(p,s),src=f?{ig:f.link,post:f.post}:{};let a=[];
+ for(const l of f?f.linhas:p.lin)if(hit(l,s))for(const h of l.h){const o=a.find(x=>x.h===h&&ck(x.com)===ck(l.com));if(o){if(l.n&&!o.n)o.n=l.n}else a.push({p,com:l.com,h,n:l.n,...src})}
+ const av=AV.filter(x=>x.par===p.id&&x.data===s),same=(x,o)=>x.com==='*'||ck(x.com)===ck(o.com);
+ for(const x of av.filter(x=>x.tipo==='muda'))a=a.filter(o=>!same(x,o)).concat(x.h.map(h=>({p,com:x.com==='*'?'':x.com,h,n:x.nota,ig:x.link,post:x.post,k:'muda'})));
+ for(const x of av.filter(x=>x.tipo==='cancela')){const m=a.filter(o=>same(x,o)&&(!x.h.length||x.h.includes(o.h)));for(const o of m)Object.assign(o,{k:'cancela',ig:x.link,post:x.post,n:x.nota||o.n});if(!m.length)for(const h of x.h.length?x.h:[''])a.push({p,com:x.com==='*'?'':x.com,h,n:x.nota,ig:x.link,post:x.post,k:'cancela'})}
+ for(const x of av.filter(x=>x.tipo==='extra'))for(const h of x.h){const o=a.find(o=>o.h===h&&ck(o.com)===ck(x.com));const v={p,com:x.com==='*'?'':x.com,h,n:x.nota,ig:x.link,post:x.post,k:'extra'};o?Object.assign(o,v,{k:''}):a.push(v)}
+ out.push(...a)}return out.sort((a,b)=>a.h.localeCompare(b.h)||fold(a.p.cid).localeCompare(fold(b.p.cid))||fold(a.p.nome).localeCompare(fold(b.p.nome)))};
+const flt=a=>{const q=fold($('q').value),c=$('fc').value,t=$('fp').value;return a.filter(o=>(!c||o.p.cid===c)&&(!t||!o.h||(o.h<'12:00'?'m':o.h<'18:00'?'t':'n')===t)&&(!q||fold(o.p.nome+' '+o.com+' '+o.p.cid+' '+o.n).includes(q)))};
+const lab=s=>{const d=dO(s),t=now().d;return(s===t?'Hoje, ':s===add(t,1)?'Amanhã, ':'')+DS[d.getDay()]+', '+d.getDate()+' de '+MS[d.getMonth()]};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const KT={extra:'Missa informada',muda:'Horário alterado',cancela:'Não haverá missa'};
+const src=o=>o.ig&&okL(o.ig)?`<a href="${esc(o.ig)}">Instagram${o.post?' · '+br(o.post):''}</a>`:o.ig!==undefined?'Informe da paróquia':'Site da diocese';
+
+const days=()=>{const t=now().d,x=$('days').scrollLeft;$('days').innerHTML=Array.from({length:21},(_,i)=>{const s=add(t,i),d=dO(s);return`<button data-d="${s}" aria-pressed="${s===sel}" aria-label="${lab(s)}">${i?DC[d.getDay()]:'hoje'}<b>${d.getDate()}</b>${MS[d.getMonth()].slice(0,3)}${AV.some(a=>a.data===s)?'<i title="Há informe neste dia"></i>':''}</button>`}).join('');$('days').scrollLeft=x};
+const list=()=>{const n=now(),today=sel===n.d;L=flt(occ(sel));const gone=today?L.filter(o=>o.h&&o.h<n.h).length:0,vis=today&&!showPast?L.filter(o=>!o.h||o.h>=n.h):L;
+ $('dt').textContent=cap(lab(sel));$('fd').value=sel;$('pa').hidden=!gone;$('pa').textContent=showPast?'Ocultar as que já passaram':'Mostrar as que já passaram ('+gone+')';
+ const ok=vis.filter(o=>o.k!=='cancela').length;$('cnt').textContent=ok?ok+(ok>1?' missas':' missa')+(today&&!showPast?' ainda hoje':''):'';
+ const g=new Map;for(const o of vis)(g.get(o.h)||g.set(o.h,[]).get(o.h)).push(o);
+ $('list').innerHTML=[...g].map(([h,a])=>`<section class="hr${today&&h&&h<n.h?' past':''}"><b>${h?hf(h):'Aviso'}</b><div>${a.map(o=>`<div class="ms${o.k==='cancela'?' off':''}"><h3>${esc(o.p.nome)}</h3><p class="c">${esc([o.com,o.p.cid].filter(Boolean).join(' · '))}</p>${o.n?`<p>${esc(o.n)}</p>`:''}<p class="mut sm">${o.k?`<span class="tag${o.k==='cancela'?' x':''}">${KT[o.k]}</span> · `:''}${src(o)}</p></div>`).join('')}</div></section>`).join('')||`<div class="empty"><h3>Nenhuma missa ${today&&gone?'restante hoje':'encontrada neste dia'}</h3><p class="mut">Tente outra cidade, outro período ou o próximo domingo.</p><button class="btn" id="dom" style="margin-top:12px">Ver o próximo domingo</button></div>`;
+ const c=$('fc').value,nx=occ(n.d).filter(o=>o.h>=n.h&&o.k!=='cancela'&&(!c||o.p.cid===c)),h=nx[0]?.h,m=nx.filter(o=>o.h===h);
+ let day='hoje',T=m,H=h;if(!H){for(let i=1;i<8;i++){const z=occ(add(n.d,i)).filter(o=>o.h&&o.k!=='cancela'&&(!c||o.p.cid===c));if(z.length){H=z[0].h;T=z.filter(o=>o.h===H);day=i>1?DS[dO(add(n.d,i)).getDay()]:'amanhã';break}}}
+ $('next').innerHTML=H?`<b>${hf(H)}</b><span>Próxima missa, ${day}<strong>${esc(T[0].p.nome)}</strong>${esc([T[0].com,T[0].p.cid].filter(Boolean).join(' · '))}${T.length>1?' e mais '+(T.length-1):''}</span>`:''};
+
+const fr=l=>l.t==='d'?'Todo dia '+l.dm:l.t==='s'?(l.dias.join()==='1,2,3,4,5'?'Segunda a sexta':l.dias.join()==='1,2,3,4,5,6'?'Segunda a sábado':cap(lst(l.dias.map(d=>DS[d].replace('-feira',''))))):cap(lst(l.ord.map(o=>o<0?(l.dias[0]%6?'última':'último'):o+(l.dias[0]%6?'ª':'º'))))+' '+lst(l.dias.map(d=>DS[d]))+' do mês';
+const pars=()=>{const q=fold($('pq').value),t=now().d,done=P.filter(p=>FX[p.id]||AV.some(a=>a.par===p.id)).length;
+ $('pc').textContent=done+' de '+P.length+' paróquias já têm informe do Instagram.';$('pb').style.width=100*done/P.length+'%';
+ const op=new Set([...document.querySelectorAll('#pl details[open]')].map(e=>e.dataset.p));
+ $('pl').innerHTML=[1,2,3,4,5,0].map(s=>{const a=P.filter(p=>p.st===s&&(!q||fold(p.nome+' '+p.cid+' '+p.lin.map(l=>l.com)).includes(q)));return a.length?`<section class="st"><h2>${s?'Setor '+s:'Setor a confirmar'}</h2>${a.map(p=>{const f=pick(p,t),l=f?f.linhas:p.lin,fu=FX[p.id];return`<details data-p="${p.id}"${op.has(p.id)?' open':''}><summary><b>${esc(p.nome)}</b><span class="mut sm">${esc(p.cid)} · ${f?'Instagram, '+br(f.post):l.length?'site da diocese':'<span class="tag x">sem horário</span>'}</span></summary><div class="pd"><ul>${l.map(x=>`<li><b>${esc(fr(x))}</b>: ${lst(x.h.map(hf))}${x.com?' · '+esc(x.com):''}${x.n?' <span class="mut">('+esc(x.n)+')</span>':''}</li>`).join('')}</ul>${fu&&fu!==f?`<p class="tag">Novos horários a partir de ${br(fu.desde)}</p>`:''}${p.obs&&!f?`<p class="mut">${esc(p.obs)}</p>`:''}<p class="row"><button class="lk" data-inf="${p.id}">Informar mudança</button><a href="${esc(f&&okL(f.link)?f.link:p.url)}">${f?'Ver post':'Página da paróquia'}</a>${fu&&canW!==false&&db?`<button class="lk" data-rev="${p.id}">Voltar ao anterior</button>`:''}</p></div></details>`}).join('')}</section>`:''}).join('')||'<p>Nenhuma paróquia com esse nome.</p>'};
+
+const nov=()=>{const a=[...AV.map(x=>({...x,k:x.tipo})),...Object.entries(FX).map(([par,f])=>({...f,par,k:'fixo',id:par}))].sort((a,b)=>b.em-a.em).slice(0,30);
+ $('nov').innerHTML=a.map(x=>{const p=PI[x.par];return p?`<div class="nv"><b>${esc(p.nome)}</b>, ${esc(p.cid)}<p>${x.k==='fixo'?'Novos horários fixos desde '+br(x.desde):`${KT[x.k]}: ${br(x.data)}${x.h.length?', '+lst(x.h.map(hf)):''}`}${x.nota?' · '+esc(x.nota):''}</p><p class="mut sm">${src({ig:x.link,post:x.post})}${x.quem?' · '+esc(x.quem):''}</p>${canW!==false&&db?`<div class="row"><button class="lk" data-ed="${esc(x.id)}" data-k="${x.k}">Editar</button>${x.k==='fixo'?'':`<button class="lk" data-del="${esc(x.id)}">Excluir</button>`}</div>`:REPO?`<a class="sm" href="${esc(issue('Excluir: '+p.nome,'#REMOVER:'+(x.k==='fixo'?'fixo:':'')+x.id))}">Excluir (equipe)</a>`:''}</div>`:''}).join('')||`<p class="mut">${stat==='load'?'Carregando informes…':stat==='off'?'Os informes não puderam ser carregados agora. Recarregue a página em instantes.':'Nenhum informe ainda. O primeiro post registrado aparece aqui.'}</p>`};
+const all=()=>{days();list();pars();nov()};
+
+// formulário
+const TH={extra:'Entra na agenda além dos horários fixos.',muda:'Substitui os horários desse local somente na data indicada.',cancela:'Risca a missa na agenda. Sem horário, vale para o dia todo.',fixo:'Troca a grade permanente da paróquia.'};
+const tipo=()=>document.querySelector('[name=t]:checked').value;
+let FL=[];
+const coms=v=>{const p=PI[$('par').value],t=tipo(),c=p?[...new Set([...(FX[p.id]?.linhas||[]),...p.lin].map(l=>l.com).filter(l=>l&&ck(l)!=='matriz'))]:[];const o=[['','Matriz']];if(t!=='extra')o.push(['*','Toda a paróquia']);o.push(...c.map(x=>[x,x]),['+','Outra comunidade…']);
+ $('com').innerHTML=o.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');if(v!==undefined){if(o.some(x=>x[0]===v))$('com').value=v;else{$('com').value='+';$('como').value=v}}$('oc').hidden=$('com').value!=='+'};
+const lns=()=>{$('lns').innerHTML=FL.map((l,i)=>{const f=l.t==='s'?'s':l.t==='d'?'d':'m'+l.ord.join();const o=[['s','Toda semana'],['m1','1ª do mês'],['m2','2ª do mês'],['m3','3ª do mês'],['m4','4ª do mês'],['m-1','Última do mês'],['m1,3','1ª e 3ª do mês'],['m2,4','2ª e 4ª do mês'],['m1,2,3','1ª, 2ª e 3ª do mês'],['d','Dia fixo do mês']];if(!o.some(x=>x[0]===f))o.push([f,l.ord.join(', ')+'ª do mês']);
+ return`<div class="ln" data-i="${i}"><div class="two" style="gap:10px"><select id="l${i}f" data-a="f" aria-label="Frequência">${o.map(x=>`<option value="${x[0]}"${x[0]===f?' selected':''}>${x[1]}</option>`).join('')}</select><input id="l${i}h" data-a="ht" aria-label="Horários" placeholder="7h, 19h30" value="${esc(l.ht??l.h.map(hf).join(', '))}"></div>${l.t==='d'?`<input id="l${i}d" data-a="dm" type="number" min="1" max="31" aria-label="Dia do mês" placeholder="Dia do mês" value="${l.dm||''}">`:`<div class="wd">${DC.map((d,j)=>`<button type="button" data-w="${j}" aria-pressed="${l.dias.includes(j)}" aria-label="${DS[j]}">${d}</button>`).join('')}</div>`}<div class="two" style="gap:10px"><input id="l${i}c" data-a="com" aria-label="Local" placeholder="Local (vazio = matriz)" value="${esc(l.com)}"><input id="l${i}n" data-a="n" aria-label="Observação" placeholder="Observação" value="${esc(l.n)}"></div><button type="button" class="lk" data-rm style="justify-self:start">Remover</button></div>`}).join('')};
+const loadL=()=>{const p=PI[$('par').value];FL=p?structuredClone((FX[p.id]?.linhas||p.lin)):[];lns()};
+const vt=()=>{const t=tipo();$('dia').hidden=t==='fixo';$('dia').style.display=t==='fixo'?'none':'grid';$('fix').hidden=t!=='fixo';$('th').textContent=TH[t];$('hl').textContent=t==='cancela'?'Horários (vazio = o dia todo)':t==='muda'?'Horários que passam a valer':'Horários'};
+const get=()=>({edit,par:$('par').value,t:tipo(),com:$('com').value,como:$('como').value,data:$('data').value,horas:$('horas').value,desde:$('desde').value,nota:$('nota').value,link:$('link').value,post:$('post').value,quem:$('quem').value,leg:$('leg').value,FL});
+const put=o=>{edit=o.edit||null;$('par').value=o.par||'';$('t-'+(TH[o.t]?o.t:'extra')).checked=true;$('como').value=o.como||'';coms(o.com||'');for(const k of['data','horas','desde','nota','link','post','quem','leg'])$(k).value=o[k]||'';if(o.FL)FL=o.FL,lns();else loadL();vt();$('er').hidden=true;btn()};
+const btn=()=>{const w=db&&canW!==false;$('sv').textContent=w?(edit?'Salvar alteração':'Salvar na agenda'):'Gerar mensagem para a equipe';$('mode').hidden=!!w||stat==='load';$('mode').textContent='Preencha normalmente. Ao final sai uma mensagem pronta: a paróquia envia à equipe pelo WhatsApp, e a equipe registra na agenda.'};
+const blank=()=>put({t:'extra',post:now().d,desde:now().d,quem:ls('quem')||''});
+const draft=()=>ls('draft',JSON.stringify(get()));
+const read=()=>{const e=m=>{throw Error(m)};const p=$('par').value,t=tipo(),link=$('link').value.trim(),post=$('post').value,b={link,post,nota:$('nota').value.trim(),quem:$('quem').value.trim(),em:Date.now()};
+ if(!PI[p])e('Escolha a paróquia.');let r;
+ if(t==='fixo'){const linhas=FL.map((l,i)=>{const h=l.ht!==undefined?hrs(l.ht):l.h,n=norm({...l,h});if(!n.h.length)e('Linha '+(i+1)+': escreva o horário, por exemplo 19h30.');if(n.t==='d'?!(n.dm>0&&n.dm<32):!n.dias.length)e('Linha '+(i+1)+': escolha o dia.');n.dias.sort();return n});if(!linhas.length)e('Adicione ao menos um horário.');if(!okD($('desde').value))e('Informe a partir de quando vale.');r={...b,t,par:p,linhas,desde:$('desde').value}}
+ else{const c=$('com').value,com=c==='+'?$('como').value.trim():c,h=hrs($('horas').value);if(c==='+'&&!com)e('Escreva o nome da comunidade.');if(!okD($('data').value))e('Informe a data da missa.');if(!h.length&&(t!=='cancela'||$('horas').value.trim()))e('Escreva o horário, por exemplo 19h30.');r={...b,t,par:p,com,data:$('data').value,h}}
+ if(!okL(link))e('Cole o link do post, começando com https://www.instagram.com/.');if(!okD(post))e('Informe a data do post.');return r};
+const fail=m=>{$('er').textContent=m;$('er').hidden=false;$('er').scrollIntoView({block:'center'})};
+const toast=(m,f,l='Desfazer')=>{clearTimeout(toast.t);$('to').replaceChildren(m);if(f){const b=document.createElement('button');b.className='lk';b.textContent=l;b.onclick=()=>{$('to').hidden=true;f()};$('to').append(b)}$('to').hidden=false;toast.t=setTimeout(()=>$('to').hidden=true,7000)};
+const why=x=>x?.code==='invalid_argument'?'Sua conta não tem permissão para gravar. Peça acesso de editor a quem criou a página.':x?.code==='quota_exceeded'?'O espaço da agenda está cheio. Exclua informes antigos.':'Não foi possível salvar agora. Tente de novo em instantes.';
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))),dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Não foi possível copiar. Selecione o texto e copie manualmente.')}};
+const msg=r=>{const p=PI[r.par];return`Informe de missa: ${p.nome}, ${p.cid}\n${r.t==='fixo'?'Novos horários fixos a partir de '+br(r.desde)+':\n'+r.linhas.map(l=>'- '+fr(l)+': '+lst(l.h.map(hf))+(l.com?' ('+l.com+')':'')).join('\n'):`${KT[r.t]}: ${lab(r.data).replace(/^(Hoje|Amanhã), /,'')}${r.h.length?', '+lst(r.h.map(hf)):''}${r.com?' ('+(r.com==='*'?'toda a paróquia':r.com)+')':''}`}${r.nota?'\n'+r.nota:''}\n${r.link}\n\n#MISSA:${enc(r)}`};
+const save=async r=>{const{t,par,...b}=r;if(t==='fixo'){const o=FX[par];await db.doc('fixos/'+par).set({...b,ant:o?(o.desde===r.desde?o.ant||null:{linhas:o.linhas,desde:o.desde,link:o.link,post:o.post}):null})}else{const d={...b,par,tipo:t};await(edit?db.doc('avisos/'+edit):db.collection('avisos').doc()).set(d)}};
+$('f').onsubmit=async e=>{e.preventDefault();$('er').hidden=true;$('out').hidden=true;let r;try{r=read()}catch(x){return fail(x.message)}ls('quem',r.quem);
+ if(!db||canW===false){const m=msg(r);$('out').innerHTML=`<pre></pre><div class="row"><button type="button" class="btn p" id="cm">Copiar mensagem</button><a class="btn" id="wa">Abrir no WhatsApp</a>${REPO?'<a class="btn" id="gh">Registrar (equipe)</a>':''}</div>`;$('out').firstChild.textContent=m;$('cm').onclick=()=>copy(m,'Mensagem copiada.');$('wa').href='https://wa.me/?text='+encodeURIComponent(m);if(REPO)$('gh').href=issue('Informe: '+PI[r.par].nome,m);$('out').hidden=false;$('out').scrollIntoView({block:'nearest'});return}
+ $('sv').disabled=true;try{await save(r);const d=r.t==='fixo'?r.desde:r.data;blank();ls('draft','');toast('Informe salvo.',()=>{sel=d<now().d?now().d:d;$('fc').value='';$('q').value='';$('fp').value='';location.hash='missas';all()},'Ver na agenda')}catch(x){fail(why(x))}$('sv').disabled=false};
+$('ler').onclick=()=>{const s=$('leg').value,say=m=>$('lr').textContent=m;const c=s.match(/#MISSA:([A-Za-z0-9+/=]+)/);
+ if(c){try{const r=dec(c[1]);if(!PI[r.par]||!TH[r.t])throw 0;put({t:r.t,par:r.par,com:String(r.com||''),data:r.data,horas:(r.h||[]).filter(x=>/^\d\d:\d\d$/.test(x)).map(hf).join(', '),desde:r.desde,nota:r.nota,link:r.link,post:r.post,quem:r.quem,leg:s,FL:r.linhas?r.linhas.map(norm):undefined});say('Mensagem lida. Confira e salve.')}catch{say('O código da mensagem está incompleto. Peça para enviarem de novo.')}return draft()}
+ const got=[],f=fold(s),t=now().d;let m=s.match(/https:\/\/(?:www\.)?instagram\.com\/[^\s]+/i);if(m){$('link').value=m[0];got.push('link')}
+ const x=s.replace(/https?:\S+/g,'');let D;m=x.match(/\b(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{4}|\d{2}))?\b/);if(m)D=[+m[1],+m[2],m[3]];else{m=f.match(new RegExp('\\b(\\d{1,2})[ºo°]?\\s+de\\s+('+MS.map(fold).join('|')+')(?:\\s+de\\s+(\\d{4}))?'));if(m)D=[+m[1],MS.map(fold).indexOf(m[2])+1,m[3]]}
+ if(D&&D[0]&&D[0]<32&&D[1]&&D[1]<13){let y=D[2]?+(D[2].length===2?'20'+D[2]:D[2]):+t.slice(0,4),v=y+'-'+p2(D[1])+'-'+p2(D[0]);if(!D[2]&&v<add(t,-30))v=y+1+v.slice(4);if(okD(v)&&iso(dO(v))===v){$('data').value=v;got.push('data')}}
+ const h=hrs(x);if(h.length){$('horas').value=h.map(hf).join(', ');got.push('horários')}
+ if(/cancelad|nao havera/.test(f)){$('t-cancela').checked=true;coms($('com').value);vt();got.push('cancelamento')}
+ if(!$('par').value){const z=P.map(p=>({p,n:fold(p.nome.replace(/\s*\(.*|^(Santuário|Catedral de) /g,''))})).filter(z=>f.includes(z.n)),w=z.length>1?z.filter(z=>f.includes(fold(z.p.cid))):z;if(w.length===1){$('par').value=w[0].p.id;coms('');loadL();got.push('paróquia')}}
+ say(got.length?'Preenchido: '+lst(got)+'. Confira antes de salvar.':'Não achei data nem horário no texto.');draft()};
+$('f').addEventListener('input',e=>{const l=e.target.closest('.ln');if(l&&e.target.tagName==='INPUT'){const a=e.target.dataset.a;FL[l.dataset.i][a]=a==='dm'?+e.target.value:e.target.value}draft()});
+$('f').addEventListener('change',e=>{const x=e.target,l=x.closest('.ln');if(x.id==='par'){coms('');loadL()}else if(x.name==='t'){const v=$('com').value;coms(v==='+'?$('como').value:v==='*'&&x.value==='extra'?'':v);vt()}else if(x.id==='com')$('oc').hidden=x.value!=='+';else if(l&&x.dataset.a==='f'){const o=FL[l.dataset.i];o.t=x.value[0];o.ord=o.t==='m'?x.value.slice(1).split(',').map(Number):[];lns()}draft()});
+$('f').addEventListener('click',e=>{const b=e.target.closest('button'),l=b?.closest('.ln');if(!l)return;const o=FL[l.dataset.i];if(b.dataset.w){const w=+b.dataset.w,i=o.dias.indexOf(w);i<0?o.dias.push(w):o.dias.splice(i,1);b.setAttribute('aria-pressed',i<0)}else if('rm'in b.dataset){const i=+l.dataset.i;FL.splice(i,1);lns();toast('Horário removido da lista.',()=>{FL.splice(i,0,o);lns();draft()})}draft()});
+$('addl').onclick=()=>{FL.push(norm({t:'s'}));lns();$('l'+(FL.length-1)+'h').focus();draft()};
+$('lim').onclick=()=>{const o=structuredClone(get());blank();$('out').hidden=true;ls('draft','');toast('Formulário limpo.',()=>{put(o);draft()})};
+$('nov').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.del){const x=AV.find(a=>a.id===b.dataset.del);if(!x)return;const{id,...d}=x;try{await db.doc('avisos/'+id).delete();toast('Informe excluído.',()=>db.doc('avisos/'+id).set(d).catch(y=>toast(why(y))))}catch(y){toast(why(y))}return}
+ if(b.dataset.k==='fixo'){const x=FX[b.dataset.ed];put({...x,t:'fixo',par:b.dataset.ed,com:'',FL:structuredClone(x.linhas)})}else{const x=AV.find(a=>a.id===b.dataset.ed);put({...x,t:x.tipo,edit:x.id,horas:x.h.map(hf).join(', '),desde:now().d})}scrollTo(0,0)};
+$('pl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.inf){blank();$('par').value=b.dataset.inf;$('t-fixo').checked=true;coms('');loadL();vt();location.hash='informar'}
+ if(b.dataset.rev){const id=b.dataset.rev,o=structuredClone(FX[id]);try{await(o.ant?db.doc('fixos/'+id).set({...o.ant,ant:null,nota:'',quem:'',em:Date.now()}):db.doc('fixos/'+id).delete());toast('Horários anteriores restaurados.',()=>db.doc('fixos/'+id).set(o).catch(y=>toast(why(y))))}catch(y){toast(why(y))}}};
+
+// agenda
+$('fc').innerHTML='<option value="">Todas as cidades</option>'+[...new Set(P.map(p=>p.cid))].sort((a,b)=>a.localeCompare(b,'pt')).map(c=>`<option>${esc(c)}</option>`).join('');
+$('par').innerHTML='<option value="">Escolha…</option>'+[...new Set(P.map(p=>p.cid))].sort((a,b)=>a.localeCompare(b,'pt')).map(c=>`<optgroup label="${esc(c)}">${P.filter(p=>p.cid===c).sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</optgroup>`).join('');
+const go=s=>{sel=s;showPast=false;days();list()};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.d)};
+$('fd').onchange=e=>{if(okD(e.target.value))go(e.target.value)};
+$('q').oninput=list;$('fp').onchange=list;$('fc').onchange=()=>{ls('cid',$('fc').value);list()};$('pq').oninput=pars;
+$('pa').onclick=()=>{showPast=!showPast;list()};
+$('list').onclick=e=>{if(e.target.id==='dom'){let s=add(sel,1);while(dO(s).getDay())s=add(s,1);go(s)}};
+$('cp').onclick=()=>{const n=now(),a=L.filter(o=>o.k!=='cancela'&&o.h&&(sel!==n.d||showPast||o.h>=n.h));if(!a.length)return toast('Não há missas para copiar.');const g=new Map;for(const o of a)(g.get(o.h)||g.set(o.h,[]).get(o.h)).push('- '+o.p.nome+(o.com?', '+o.com:'')+' ('+o.p.cid+')');copy('Missas: '+lab(sel).replace(/^(Hoje|Amanhã), /,'')+'\n\n'+[...g].map(([h,x])=>hf(h)+'\n'+x.join('\n')).join('\n\n'),'Lista copiada.')};
+const route=()=>{const h=location.hash.slice(1),v=['missas','paroquias','informar'].includes(h)?h:'missas';for(const x of['missas','paroquias','informar'])$('v-'+x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+addEventListener('hashchange',route);
+let last=now().d;setInterval(()=>{const d=now().d;if(d!==last){if(sel===last)sel=d;last=d;days()}list()},60000);
+
+const start=d=>{const c=ls('cid');if(c&&P.some(p=>p.cid===c))$('fc').value=c;let o=d?.f;if(!o)try{o=JSON.parse(ls('draft')||'null')}catch{}blank();if(o&&o.FL)try{put(o)}catch{blank()}route();all();btn()};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({f:get()}));hot?.ready?hot.ready(start):start(hot?.data);
+// agenda pública, atualizada pela rotina do repositório
+const gu=location.hostname.match(/^([\w-]+)\.github\.io$/),REPO=gu?gu[1]+'/'+(location.pathname.split('/')[1]||gu[1]+'.github.io'):'';
+const issue=(t,b)=>'https://github.com/'+REPO+'/issues/new?'+new URLSearchParams({title:t,body:b});
+(async()=>{let j;for(const u of[REPO&&'https://raw.githubusercontent.com/'+REPO+'/HEAD/agenda.json','agenda.json'])if(u&&!j)try{const x=await fetch(u,{cache:'no-cache'});if(x.ok)j=await x.json()}catch{}
+ if(!j){stat='off';nov();return btn()}stat='ok';
+ const sane=x=>({...x,link:String(x.link||''),post:okD(x.post)?x.post:'',nota:String(x.nota||''),quem:String(x.quem||''),em:+x.em||0});
+ AV=(j.avisos||[]).filter(x=>PI[x.par]&&KT[x.tipo]&&okD(x.data)).map(x=>({...sane(x),com:String(x.com||''),h:norm(x).h}));
+ for(const[k,x]of Object.entries(j.fixos||{}))if(PI[k]&&Array.isArray(x.linhas)&&okD(x.desde))FX[k]={...sane(x),linhas:x.linhas.map(norm),ant:x.ant&&Array.isArray(x.ant.linhas)?{...sane(x.ant),linhas:x.ant.linhas.map(norm)}:null};
+ if(j.atualizado)$('atu').textContent='Instagram consultado pela última vez em '+new Date(j.atualizado).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})+'.';
+ all();btn()})();
+}
+</script>
+</body>
+</html>
